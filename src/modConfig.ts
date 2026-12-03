@@ -32,8 +32,8 @@ export const modConfigs: Record<string, ModConfig> = {
     },
     glovz: {
         id: 'glovz',
-        name: 'Glovz v5.1',
-        description: "Glovz's Damage Fix with Multiplier tweak",
+        name: "Glovz's",
+        description: "Glovz's Damage Fix",
         formula: 'glovz',
     },
 };

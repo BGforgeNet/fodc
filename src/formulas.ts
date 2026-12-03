@@ -1,7 +1,7 @@
 import { Weapon, Ammo, Armor } from './types';
 import { formatFloat } from './chartUtils';
 
-// Integer division with round half to even (banker's rounding) for Glovz formula
+// Integer division with round half to even (banker's rounding) for Glovz's formula
 // Port of sfall's DivRound function
 const divRound = (dividend: number, divisor: number): number => {
     if (dividend <= divisor) {
@@ -277,13 +277,12 @@ const yaamFormula = (
     return `${minDamage}-${maxDamage}`;
 };
 
-// Glovz Damage Fix v5.1 formula (from sfall DamageMod.cpp)
+// Glovz's Damage Fix v5 formula (from sfall DamageMod.cpp)
 // Uses DivRound (round half to even) for intermediate calculations
 // calcDT = DivRound(armorDT, ammoY)
 // calcDR = DivRound(armorDR + ammoDRM, ammoX)
 // resistedDamage = DivRound(calcDR * rawDamage, 100)
 // Bonus damage to unarmored (DT<=0 && DR<=0): FMJ +15%, JHP +20%, AP +10%
-// v5.1 tweak: rawDamage += DivRound(rawDamage * multiplyDamage * 25, 100)
 // Critical: multiplyDamage = 6 instead of 2, armor bypass (DR and DT to 20%)
 // Penetrate: DT to 20% (not cumulative with critical)
 // Normal difficulty (100), no perks
@@ -364,9 +363,8 @@ const glovzFormula = (
         }
 
         // multiplyDamage: 6 for single crit, 4 for burst crit, 2 for non-critical
-        // v5.1 tweak: rawDamage += DivRound(rawDamage * multiplyDamage * 25, 100)
         const multiplyDamage = effectiveCritical ? (burst ? 4 : 6) : 2;
-        rawDamage += divRound(rawDamage * multiplyDamage * 25, 100);
+        rawDamage = Math.floor((rawDamage * multiplyDamage) / 2);
 
         return Math.max(0, rawDamage);
     };
